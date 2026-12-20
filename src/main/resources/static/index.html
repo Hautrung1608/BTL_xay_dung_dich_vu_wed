@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bookstore REST API</title>
+<style>
+  body { font-family: system-ui, Arial, sans-serif; max-width: 900px; margin: 32px auto; padding: 0 16px; color: #222; }
+  h1 { margin-bottom: 4px; }
+  p.sub { color: #666; margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 28px; }
+  th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; font-size: 14px; }
+  th { background: #f4f4f4; }
+  code { background: #f4f4f4; padding: 1px 4px; border-radius: 3px; }
+  .m { font-weight: 600; font-family: monospace; }
+  .GET { color: #1a7f37; } .POST { color: #0969da; } .PUT { color: #9a6700; } .DELETE { color: #cf222e; }
+</style>
+</head>
+<body>
+<h1>Bookstore REST API</h1>
+<p class="sub">Spring Boot + MySQL. Bấm vào các link GET để xem dữ liệu. Các thao tác POST/PUT/DELETE hãy dùng Postman hoặc curl.</p>
+
+<h2>Category</h2>
+<table>
+  <tr><th>Method</th><th>URL</th><th>Mô tả</th></tr>
+  <tr><td class="m GET">GET</td><td><a href="/api/categories">/api/categories</a></td><td>Lấy tất cả (lọc <code>?name=</code>)</td></tr>
+  <tr><td class="m GET">GET</td><td><a href="/api/categories/1">/api/categories/{id}</a></td><td>Lấy theo id</td></tr>
+  <tr><td class="m POST">POST</td><td>/api/categories</td><td>Thêm mới</td></tr>
+  <tr><td class="m PUT">PUT</td><td>/api/categories/{id}</td><td>Cập nhật</td></tr>
+  <tr><td class="m DELETE">DELETE</td><td>/api/categories/{id}</td><td>Xoá (409 nếu còn sách)</td></tr>
+</table>
+
+<h2>Publisher</h2>
+<table>
+  <tr><th>Method</th><th>URL</th><th>Mô tả</th></tr>
+  <tr><td class="m GET">GET</td><td><a href="/api/publishers">/api/publishers</a></td><td>Lấy tất cả (lọc <code>?name=</code>)</td></tr>
+  <tr><td class="m GET">GET</td><td><a href="/api/publishers/1">/api/publishers/{id}</a></td><td>Lấy theo id</td></tr>
+  <tr><td class="m POST">POST</td><td>/api/publishers</td><td>Thêm mới</td></tr>
+  <tr><td class="m PUT">PUT</td><td>/api/publishers/{id}</td><td>Cập nhật</td></tr>
+  <tr><td class="m DELETE">DELETE</td><td>/api/publishers/{id}</td><td>Xoá</td></tr>
+</table>
+
+<h2>Author</h2>
+<table>
+  <tr><th>Method</th><th>URL</th><th>Mô tả</th></tr>
+  <tr><td class="m GET">GET</td><td><a href="/api/authors">/api/authors</a></td><td>Lấy tất cả (lọc <code>?name=</code>)</td></tr>
+  <tr><td class="m GET">GET</td><td><a href="/api/authors/1">/api/authors/{id}</a></td><td>Lấy theo id</td></tr>
+  <tr><td class="m POST">POST</td><td>/api/authors</td><td>Thêm mới</td></tr>
+  <tr><td class="m PUT">PUT</td><td>/api/authors/{id}</td><td>Cập nhật</td></tr>
+  <tr><td class="m DELETE">DELETE</td><td>/api/authors/{id}</td><td>Xoá (409 nếu còn sách)</td></tr>
+</table>
+
+<h2>Book</h2>
+<table>
+  <tr><th>Method</th><th>URL</th><th>Mô tả</th></tr>
+  <tr><td class="m GET">GET</td><td><a href="/api/books">/api/books</a></td><td>Lấy tất cả (lọc <code>?title=</code>, <code>?categoryId=</code>, <code>?authorId=</code>)</td></tr>
+  <tr><td class="m GET">GET</td><td><a href="/api/books/1">/api/books/{id}</a></td><td>Lấy theo id</td></tr>
+  <tr><td class="m POST">POST</td><td>/api/books</td><td>Thêm mới — body: <code>{"title":"...","authorId":1,"categoryId":1,"quantity":10}</code></td></tr>
+  <tr><td class="m PUT">PUT</td><td>/api/books/{id}</td><td>Cập nhật</td></tr>
+  <tr><td class="m DELETE">DELETE</td><td>/api/books/{id}</td><td>Xoá</td></tr>
+</table>
+</body>
+</html>
